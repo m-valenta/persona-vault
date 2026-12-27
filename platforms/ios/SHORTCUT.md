@@ -17,29 +17,46 @@ Názvy akcí se mohou podle verze a jazyka iOS mírně lišit.
 
 Názvy odpovídají české lokalizaci iOS, jak byly ověřeny na telefonu.
 
-1. **Načíst soubor ze složky** — složka `vlt`, na cestě `vault-bootstrap.txt`.
-2. **Generovat hašovací kód** — `SHA512` ze vstupu *Soubor* (výstup kroku 1).
-3. **Pokud** — *Hašovací kód* **je** `<128 hex znaků, malá písmena>`.
-4. &nbsp;&nbsp;**Načíst text ze vstupu** — vstup: *Soubor* z kroku 1 (ne hašovací kód).
-5. &nbsp;&nbsp;**Otevřít** — vstup: *Text* z kroku 4.
-6. **Jinak**
-7. &nbsp;&nbsp;**Zobrazit upozornění** — „Chyba konzistence!!"
-8. &nbsp;&nbsp;**Zastavit tuto zkratku**
-9. **Konec části Když**
+1. **Text** — očekávaný hash: `<128 hex znaků, malá písmena>`.
+2. **Načíst soubor ze složky** — složka `vlt`, na cestě `vault-bootstrap.txt`.
+3. **Generovat hašovací kód** — `SHA512` ze vstupu *Soubor* (výstup kroku 2).
+4. **Pokud** — *Hašovací kód* **je** *Text* (výstup kroku 1).
+5. &nbsp;&nbsp;**Načíst text ze vstupu** — vstup: *Soubor* z kroku 2 (ne hašovací kód).
+6. &nbsp;&nbsp;**Otevřít** — vstup: *Text* z kroku 5 (ne očekávaný hash z kroku 1).
+7. **Jinak**
+8. &nbsp;&nbsp;**Zobrazit upozornění** — „Consistency check failed!"
+9. &nbsp;&nbsp;**Zastavit tuto zkratku**
+10. **Konec části Když**
 
-Za krokem 9 nesmí být žádná další akce. Soubor se čte jen jednou, v kroku 1.
+Za krokem 10 nesmí být žádná další akce. Soubor se čte jen jednou, v kroku 2.
 
-Kroky 4 a 5 musí být **uvnitř** větve „Pokud". Varianta, kde větev „Pokud" zůstane
+Kroky 5 a 6 musí být **uvnitř** větve „Pokud". Varianta, kde větev „Pokud" zůstane
 prázdná a otevření následuje až za „Konec části Když", funguje také, ale spoléhá jen na
-krok 8: kdyby se „Zastavit tuto zkratku" smazalo, otevřel by se i neověřený soubor.
+krok 9: kdyby se „Zastavit tuto zkratku" smazalo, otevřel by se i neověřený soubor.
+
+Rovnocenná kratší varianta: krok 1 vynechat a hash napsat přímo do podmínky v kroku 4.
+
+## Šablona
+
+`Vault-template.shortcut` je tato Zkratka bez hashe a bez vazby na konkrétní zařízení,
+podepsaná Applem pro import kýmkoli. Při importu se iOS zeptá na hash, složku a název
+souboru.
+
+- Hash zadej z **vlastního buildu**. Nevyplněná šablona nic neotevře.
+- Import nenahrazuje kontrolu: po importu projdi seznam níže.
+- Obsah souboru lze před importem vypsat: `python3 scripts/shortcut_dump.py platforms/ios/Vault-template.shortcut`.
+- Podpisový certifikát Applu v souboru má omezenou platnost (do ledna 2028); ruční
+  sestavení podle kroků výše funguje vždy.
 
 ## Kontrola Zkratky (ruční audit)
 
-- [ ] Přesně 9 akcí v uvedeném pořadí, žádná navíc.
-- [ ] Krok 2 hashuje soubor z kroku 1, algoritmus SHA512.
-- [ ] Krok 4 bere soubor z kroku 1, ne výstup kroku 2 ani nové načtení.
-- [ ] Kroky 4 a 5 jsou odsazené pod „Pokud", nad „Jinak"; za „Konec části Když" nic není.
-- [ ] Připnutý hash má 128 znaků a souhlasí s vlastním buildem.
+- [ ] Přesně 10 akcí v uvedeném pořadí, žádná navíc.
+- [ ] Krok 3 hashuje soubor z kroku 2, algoritmus SHA512.
+- [ ] Krok 4 porovnává typem „je" (ne „obsahuje") s textem z kroku 1.
+- [ ] Krok 5 bere soubor z kroku 2, ne hašovací kód ani nové načtení.
+- [ ] Krok 6 otevírá text z kroku 5, ne očekávaný hash z kroku 1.
+- [ ] Kroky 5 a 6 jsou odsazené pod „Pokud", nad „Jinak"; za „Konec části Když" nic není.
+- [ ] Očekávaný hash má 128 znaků a souhlasí s vlastním buildem.
 - [ ] Žádná akce pracující se sítí.
 
 ## Negativní test
