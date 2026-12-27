@@ -15,24 +15,30 @@ Názvy akcí se mohou podle verze a jazyka iOS mírně lišit.
 
 ## Akce
 
-1. **Načíst soubor ze složky** — složka `vlt`, cesta `vault-bootstrap.txt`.
-   Vypnout „Zobrazit výběr dokumentu".
-2. **Generovat hash** — vstup: *Soubor* z kroku 1, typ: **SHA512**.
-3. **Pokud** — *Hash* **je** `<128 hex znaků, malá písmena>`.
-4. &nbsp;&nbsp;**Načíst text ze vstupu** — vstup: *Soubor* z kroku 1 (ne hash).
-5. &nbsp;&nbsp;**Otevřít URL** — vstup: *Text* z kroku 4.
+Názvy odpovídají české lokalizaci iOS, jak byly ověřeny na telefonu.
+
+1. **Načíst soubor ze složky** — složka `vlt`, na cestě `vault-bootstrap.txt`.
+2. **Generovat hašovací kód** — `SHA512` ze vstupu *Soubor* (výstup kroku 1).
+3. **Pokud** — *Hašovací kód* **je** `<128 hex znaků, malá písmena>`.
+4. &nbsp;&nbsp;**Načíst text ze vstupu** — vstup: *Soubor* z kroku 1 (ne hašovací kód).
+5. &nbsp;&nbsp;**Otevřít** — vstup: *Text* z kroku 4.
 6. **Jinak**
-7. &nbsp;&nbsp;**Zobrazit upozornění** — „Integrita bootstrapu NESOUHLASÍ. Neotevírám."
+7. &nbsp;&nbsp;**Zobrazit upozornění** — „Chyba konzistence!!"
 8. &nbsp;&nbsp;**Zastavit tuto zkratku**
-9. **Ukončit Pokud**
+9. **Konec části Když**
 
 Za krokem 9 nesmí být žádná další akce. Soubor se čte jen jednou, v kroku 1.
+
+Kroky 4 a 5 musí být **uvnitř** větve „Pokud". Varianta, kde větev „Pokud" zůstane
+prázdná a otevření následuje až za „Konec části Když", funguje také, ale spoléhá jen na
+krok 8: kdyby se „Zastavit tuto zkratku" smazalo, otevřel by se i neověřený soubor.
 
 ## Kontrola Zkratky (ruční audit)
 
 - [ ] Přesně 9 akcí v uvedeném pořadí, žádná navíc.
 - [ ] Krok 2 hashuje soubor z kroku 1, algoritmus SHA512.
 - [ ] Krok 4 bere soubor z kroku 1, ne výstup kroku 2 ani nové načtení.
+- [ ] Kroky 4 a 5 jsou odsazené pod „Pokud", nad „Jinak"; za „Konec části Když" nic není.
 - [ ] Připnutý hash má 128 znaků a souhlasí s vlastním buildem.
 - [ ] Žádná akce pracující se sítí.
 
