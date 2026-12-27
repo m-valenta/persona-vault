@@ -32,6 +32,7 @@ Build běží offline z lokální cargo cache.
 node scripts/build.mjs       # dist/vault-bootstrap.{html,txt}, vault-core.wasm, SHA512SUMS.txt
 node --test scripts/test.mjs # kontrola artefaktů
 cargo test -p vault-core     # známé testovací vektory
+node scripts/vectors.mjs     # testovací vektory formátu proti referenční implementaci (OpenSSL)
 node scripts/sbom.mjs        # docs/SBOM.md ze závislostí v Cargo.lock (offline)
 node scripts/audit.mjs       # online: checksumy proti crates.io, yanked, známé zranitelnosti (OSV/RustSec)
 ```
