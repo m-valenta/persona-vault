@@ -35,9 +35,6 @@ Opakovaný výběr souboru to nezpůsobil.
 Netestováno zvlášť: přenos exportu přes OneDrive na druhé zařízení (běžná práce se soubory,
 považováno za dané).
 
-Zbývá: QR import klíče,
-export a import Zkratky, desktop (Linux `file://` ověřen jen v headless Chrome, Windows vůbec).
-
 ## Důsledky pro návrh
 
 - Monolit (WASM vložený v bootstrapu) je potvrzený; oddělený soubor s WASM není potřeba.

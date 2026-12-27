@@ -7,3 +7,6 @@ node_modules/
 *.enc
 *.vault
 *.qr.png
+
+# Local working notes and plans, not part of the published project.
+/notes/

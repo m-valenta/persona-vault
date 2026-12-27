@@ -1,8 +1,11 @@
 # Personal Vault
 
 Osobní experiment: malý, průhledný šifrovaný trezor bez backendu. **Není to auditovaný
-správce hesel. Nepoužívat se skutečnými hesly.** Záměr, threat model a plán jsou v
-[project.md](project.md).
+správce hesel. Nepoužívat se skutečnými hesly.**
+
+Formát trezoru a odvození klíčů popisuje [docs/CRYPTO-SPEC.md](docs/CRYPTO-SPEC.md),
+závislosti [docs/SBOM.md](docs/SBOM.md), výsledky testů na zařízeních
+[docs/TEST-MATRIX.md](docs/TEST-MATRIX.md).
 
 ## Stav: iterace 1 (transportní a výkonový test)
 
@@ -14,10 +17,10 @@ Zatím žádný trezor ani formát. Iterace 1 ověřuje na reálných zařízen�
 - dvoufázové zadání (AutoFill klíče, potom ruční heslo) funguje i s dynamicky vytvořeným formulářem,
 - kopírování do schránky a zamykání při skrytí stránky se chovají použitelně.
 
-Odchylky od `project.md` (rozhodnuto při revizi):
+Zvolená stavba:
 
-- **Monolit.** WASM je vložený v bootstrapu; reálné krypto jádro má desítky kB, takže
-  oddělený soubor a JS implementace SHA-512 nejsou potřeba. Jeden artefakt, jeden hash.
+- **Monolit.** WASM je vložený v bootstrapu; krypto jádro má desítky kB, takže oddělený
+  soubor a JS implementace SHA-512 nejsou potřeba. Jeden artefakt, jeden hash.
 - **Bez npm.** JS je psaný ručně, build je jeden Node skript bez závislostí.
 
 ## Build a testy

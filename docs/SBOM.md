@@ -7,7 +7,7 @@ Generováno skriptem `scripts/sbom.mjs` z `Cargo.lock`, offline. Needitovat ruč
 - Sloupec „Cache" říká, zda archiv v lokální cargo cache odpovídá hashi z `Cargo.lock`.
   Je to kontrola shody s lockfilem, ne kontrola, že obsah crate je důvěryhodný.
 
-## Crates zkompilované do WASM (23)
+## Crates zkompilované do WASM (26)
 
 | Crate | Verze | Licence | Zdroj | SHA-256 archivu .crate (Cargo.lock) | Cache |
 |---|---|---|---|---|---|
@@ -25,6 +25,8 @@ Generováno skriptem `scripts/sbom.mjs` z `Cargo.lock`, offline. Needitovat ruč
 | digest | 0.10.7 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits | `9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292` | ok |
 | generic-array | 0.14.7 | MIT | https://github.com/fizyk20/generic-array | `85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a` | ok |
 | ghash | 0.5.1 | Apache-2.0 OR MIT | https://github.com/RustCrypto/universal-hashes | `f0d8a4362ccb29cb0b265253fb0a2728f592895ee6854fd9bc13f2ffda266ff1` | ok |
+| hkdf | 0.12.4 | MIT OR Apache-2.0 | https://github.com/RustCrypto/KDFs/ | `7b5f8eb2ad728638ea2c7d47a21db23b7b58a72ed6a38256b8a1849f15fbbdf7` | ok |
+| hmac | 0.12.1 | MIT OR Apache-2.0 | https://github.com/RustCrypto/MACs | `6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e` | ok |
 | inout | 0.1.4 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils | `879f10e63c20629ecabbb64a8010319738c66a5cd0c29b02d63d272b03751d01` | ok |
 | opaque-debug | 0.3.1 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils | `c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381` | ok |
 | password-hash | 0.5.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits/tree/master/password-hash | `346f04948ba92c43e8469c1ee6736c7563d71012b17d40745260fe106aac2166` | ok |
@@ -34,6 +36,7 @@ Generováno skriptem `scripts/sbom.mjs` z `Cargo.lock`, offline. Needitovat ruč
 | subtle | 2.6.1 | BSD-3-Clause | https://github.com/dalek-cryptography/subtle | `13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292` | ok |
 | typenum | 1.20.1 | MIT OR Apache-2.0 | https://github.com/paholg/typenum | `b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20` | ok |
 | universal-hash | 0.5.1 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits | `fc1de2c688dc15305988b563c3854064043356019f97a4b46276fe734c4f07ea` | ok |
+| zeroize | 1.9.1 | Apache-2.0 OR MIT | https://github.com/RustCrypto/utils | `e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879` | ok |
 
 ## Crates použité jen při buildu (1)
 
