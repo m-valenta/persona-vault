@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<title>Personal Vault – iterace 1 (TEST ONLY)</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<h1>Personal Vault – iterace 1</h1>
+<p class="warn">TEST ONLY. Pouze testovací údaje, žádná skutečná hesla.</p>
+
+<h2>1. Diagnostika</h2>
+<pre id="diag">Spouštím…</pre>
+
+<h2>2. Argon2id na tomto zařízení</h2>
+<p>Pevný testovací vstup, t=3, p=4. Každý běh používá novou instanci modulu.</p>
+<div id="kdfButtons"></div>
+<pre id="kdfLog"></pre>
+
+<h2>3. Odemykání (test)</h2>
+<section id="unlock"></section>
+<p id="unlockStatus"></p>
+
+<h2>4. Testovací soubor</h2>
+<label>Import
+<input id="file" type="file">
+</label>
+<p id="fileStatus"></p>
+<button id="export" type="button" disabled>Export testovacího souboru</button>
+
+<h2>5. Události stránky</h2>
+<pre id="events"></pre>
+
+<script>__SCRIPT__</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+/target/
+/dist/
+node_modules/
+
+# Never commit real secrets or personal vault data.
+*.key
+*.enc
+*.vault
+*.qr.png

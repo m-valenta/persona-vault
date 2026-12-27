@@ -1,0 +1,10 @@
+:root { color-scheme: light dark; }
+body { font: 16px system-ui, sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.1em; margin-top: 1.6em; }
+.warn { font-weight: 600; color: #b00020; }
+label { display: block; }
+input, button { box-sizing: border-box; font: inherit; margin: 8px 0; padding: 10px; max-width: 100%; }
+input[type=password], input[type=text] { width: 100%; }
+button { margin-right: 8px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: rgba(127, 127, 127, .18); padding: 12px; border-radius: 8px; }
