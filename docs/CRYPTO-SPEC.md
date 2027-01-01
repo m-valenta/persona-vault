@@ -72,7 +72,7 @@ nonce    = okm[32..44]
 |---|---|---|
 | `m` (KiB) | 65536 (64 MiB) | 32768 až 262144 |
 | `t` | 9 | 2 až 16 |
-| `p` | 4 | přesně 4 |
+| `p` | 4 | 1 až 16 |
 
 Klient MUSÍ rozsah zkontrolovat **před** alokací paměti a hodnoty mimo něj odmítnout.
 Klient NESMÍ při nedostatku paměti sám zvolit slabší parametry.
@@ -130,10 +130,12 @@ payload = json_len (4 B, big-endian) || json || nulové bajty do násobku 1024
 
 Pořadí je závazné. Při první chybě klient končí a nic dalšího nezpracovává.
 
-1. Délka souboru je aspoň `96 + 1024 + 16` a nejvýše `96 + 16 777 216 + 16`.
+1. Délka souboru je aspoň `96 + 1024 + 16` a nejvýše `96 + 16 777 216 + 16`, jinak chyba
+   **poškozený soubor**.
 2. `magic` souhlasí, jinak chyba **není trezor**.
 3. `format_version` a `suite` jsou `0x01`, jinak chyba **nepodporovaná verze**.
-4. `reserved` je nula, parametry Argon2id jsou v rozsahu, `ciphertext_len` splňuje podmínky
+4. `reserved` je nula, `revision` je aspoň 1, parametry Argon2id jsou v rozsahu,
+   `ciphertext_len` splňuje podmínky
    a souhlasí s délkou souboru, jinak chyba **poškozený soubor**.
 5. Odvodit klíče podle kapitoly 4.
 6. Ověřit tag a dešifrovat. Při neshodě chyba **nelze odemknout**. Klient NESMÍ rozlišovat
@@ -146,8 +148,10 @@ Pořadí je závazné. Při první chybě klient končí a nic dalšího nezprac
 2. Vygenerovat nový `snapshot_salt`. Při změně hesla nebo secret key také nový `kdf_salt`
    a znovu spočítat Argon2id.
 3. Sestavit hlavičku, odvodit `file_key` a `nonce`, zašifrovat.
-4. Před předáním souboru uživateli jej klient MUSÍ znovu otevřít postupem z kapitoly 6
-   a porovnat s původním payloadem.
+4. Soubor uložit jako novou kopii vedle předchozí, ne přes ni.
+
+Zápis sám výsledek zpětně nečte. Uživatel BY MĚL novou kopii otevřít dřív, než předchozí
+smaže: tím ověří heslo, uložení i přenos souboru najednou.
 
 Změna hesla nezneplatní starší kopie souboru: ty se dál otevřou původními tajemstvími.
 

@@ -140,6 +140,7 @@ if (process.argv.includes('--generate')) {
     return {
       ...v,
       password_utf8_nfc: hex(pw),
+      json_utf8: hex(Buffer.from(v.json, 'utf8')),
       argon2id_output: hex(a),
       master: hex(sealed.master),
       file_key: hex(sealed.fileKey),
@@ -157,6 +158,7 @@ for (const v of stored.vectors) {
   const a = unhex(v.argon2id_output);
   const secretKey = unhex(v.secret_key);
   assert.equal(hex(passwordBytes(v.password)), v.password_utf8_nfc, 'password bytes');
+  assert.equal(hex(Buffer.from(v.json, 'utf8')), v.json_utf8, 'json bytes');
 
   const sealed = seal(v, a);
   assert.equal(hex(sealed.master), v.master, 'master');
